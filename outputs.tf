@@ -10,6 +10,11 @@ output "secondary_vpc_id" {
   value       = aws_vpc.secondary_vpc.id
 }
 
+output "third_vpc_id" {
+  description = "ID of the Third VPC"
+  value       = aws_vpc.third_vpc.id
+}
+
 output "primary_vpc_cidr" {
   description = "CIDR block of the Primary VPC"
   value       = aws_vpc.primary_vpc.cidr_block
@@ -20,14 +25,31 @@ output "secondary_vpc_cidr" {
   value       = aws_vpc.secondary_vpc.cidr_block
 }
 
+output "third_vpc_cidr" {
+  description = "CIDR block of the Third VPC"
+  value       = aws_vpc.third_vpc.cidr_block
+}
+
+
 output "vpc_peering_connection_id" {
   description = "ID of the VPC Peering Connection"
   value       = aws_vpc_peering_connection.primary_to_secondary.id
 }
 
+
+output "vpc_peering_connection_third_id" {
+  description = "ID of the VPC Peering Connection"
+  value       = aws_vpc_peering_connection.primary_to_third.id
+}
+
 output "vpc_peering_status" {
   description = "Status of the VPC Peering Connection"
   value       = aws_vpc_peering_connection.primary_to_secondary.accept_status
+}
+
+output "vpc_peering_status_third" {
+  description = "Status of the VPC Peering Connection"
+  value       = aws_vpc_peering_connection.primary_to_third.accept_status
 }
 
 output "primary_instance_id" {
@@ -40,6 +62,11 @@ output "secondary_instance_id" {
   value       = aws_instance.secondary_instance.id
 }
 
+output "third_instance_id" {
+  description = "ID of the Third EC2 Instance"
+  value       = aws_instance.third_instance.id
+}
+
 output "primary_instance_private_ip" {
   description = "Private IP of the Primary EC2 Instance"
   value       = aws_instance.primary_instance.private_ip
@@ -50,6 +77,11 @@ output "secondary_instance_private_ip" {
   value       = aws_instance.secondary_instance.private_ip
 }
 
+output "third_instance_private_ip" {
+  description = "Private IP of the Third EC2 Instance"
+  value       = aws_instance.third_instance.private_ip
+}
+
 output "primary_instance_public_ip" {
   description = "Public IP of the Primary EC2 Instance"
   value       = aws_instance.primary_instance.public_ip
@@ -58,6 +90,11 @@ output "primary_instance_public_ip" {
 output "secondary_instance_public_ip" {
   description = "Public IP of the Secondary EC2 Instance"
   value       = aws_instance.secondary_instance.public_ip
+}
+
+output "third_instance_public_ip" {
+  description = "Public IP of the Third EC2 Instance"
+  value       = aws_instance.third_instance.public_ip
 }
 
 output "test_connectivity_command" {

@@ -12,6 +12,12 @@ variable "secondary_region" {
   default     = "us-west-2"
 }
 
+variable "third_region" {
+  description = "Third AWS region for the third VPC"
+  type        = string
+  default     = "ap-south-1"
+}
+
 variable "primary_vpc_cidr" {
   description = "CIDR block for the primary VPC"
   type        = string
@@ -24,6 +30,12 @@ variable "secondary_vpc_cidr" {
   default     = "10.1.0.0/16"
 }
 
+variable "third_vpc_cidr" {
+  description = "CIDR block for the third VPC"
+  type        = string
+  default     = "10.2.0.0/16"
+}
+
 variable "primary_subnet_cidr" {
   description = "CIDR block for the primary subnet"
   type        = string
@@ -34,6 +46,12 @@ variable "secondary_subnet_cidr" {
   description = "CIDR block for the secondary subnet"
   type        = string
   default     = "10.1.1.0/24"
+}
+
+variable "third_subnet_cidr" {
+  description = "CIDR block for the third subnet"
+  type        = string
+  default     = "10.2.1.0/24"
 }
 
 variable "instance_type" {
@@ -50,6 +68,12 @@ variable "primary_key_name" {
 
 variable "secondary_key_name" {
   description = "Name of the SSH key pair for Secondary VPC instance (us-west-2)"
+  type        = string
+  default     = ""
+}
+
+variable "third_key_name" {
+  description = "Name of the SSH key pair for Third VPC instance (ap-south-1)"
   type        = string
   default     = ""
 }

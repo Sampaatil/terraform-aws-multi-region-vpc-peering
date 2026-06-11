@@ -22,3 +22,9 @@ provider "aws" {
   region = var.secondary_region
   alias  = "secondary"
 }
+
+# Provider for the third region (ap-south-1)
+provider "aws" {
+  region = var.third_region
+  alias  = "third"
+}
